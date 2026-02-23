@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Manz Premium Links</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Font -->
+    <title>Manz Premium Links</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body {
@@ -36,7 +34,16 @@
             transform: scale(1.05);
             box-shadow: 0 8px 25px rgba(255, 79, 216, 0.8);
         }
-        .submenu { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+        .submenu { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.5s ease-in-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .submenu.open { 
+            max-height: 1000px; 
+            opacity: 1; 
+        }
         .submenu a {
             display: flex; align-items: center; justify-content: center; gap: 10px;
             background: #1c1c1c; margin: 10px 0; padding: 12px; border-radius: 12px;
@@ -59,13 +66,84 @@
     <h2>@ManzModz</h2>
 </div>
 
-<!-- All Drama -->
-<button class="btn" onclick="toggleMenu('allDrama')">All Drama</button>
-<div id="allDrama" class="submenu">
+<!-- Drama China (sebelumnya "All Drama") -->
+<button class="btn" onclick="toggleMenu('dramaChina')">Drama China</button>
+<div id="dramaChina" class="submenu">
     <!-- NetShort -->
     <a href="https://sfile.co/FHaZc9p4iE4" target="_blank">
         <img src="https://i.ibb.co/skJDGBq/20260223-014332.png" alt="NetShort">
         NetShort
+    </a>
+    <!-- Reelshort -->
+    <a href="https://sfile.co/tadeThvqBZz" target="_blank">
+        <img src="https://i.ibb.co/rR9J5Dj6/20260223-143415.jpg" alt="Reelshort">
+        Reelshort
+    </a>
+    <!-- FreeReels -->
+    <a href="https://sfile.co/reuIzo4gcal" target="_blank">
+        <img src="https://i.ibb.co/2YvHgjTq/20260223-174659.jpg" alt="FreeReels">
+        FreeReels
+    </a>
+</div>
+
+<!-- Ai -->
+<button class="btn" onclick="toggleMenu('ai')">Ai</button>
+<div id="ai" class="submenu">
+    <!-- ChatGPT Clone -->
+    <a href="https://sfile.co/7CZcYpGY957" target="_blank">
+        <img src="https://i.ibb.co/0R7ycrwT/20260223-143403.jpg" alt="ChatGPT Clone">
+        ChatGPT Clone
+    </a>
+
+    <!-- Grok AI -->
+    <a href="https://sfile.co/7qdyrcQGdTQ" target="_blank">
+        <img src="https://i.ibb.co/gLjTzwqW/20260223-143428.jpg" alt="Grok AI">
+        Grok AI
+    </a>
+</div>
+
+<!-- Komik -->
+<button class="btn" onclick="toggleMenu('komik')">Komik</button>
+<div id="komik" class="submenu">
+    <a href="https://example.com/komik-link" target="_blank">
+        <img src="https://via.placeholder.com/32" alt="Komik App">
+        Komik App
+    </a>
+</div>
+
+<!-- Steaming Anime -->
+<button class="btn" onclick="toggleMenu('streamingAnime')">Steaming Anime</button>
+<div id="streamingAnime" class="submenu">
+    <!-- AnimeXNonton -->
+    <a href="https://sfile.co/3tFTiNAYgFm" target="_blank">
+        <img src="https://i.ibb.co/vxDLdKb9/20260223-174528.jpg" alt="AnimeXNonton">
+        AnimeXNonton
+    </a>
+</div>
+
+<!-- Steaming Drama -->
+<button class="btn" onclick="toggleMenu('streamingDrama')">Steaming Drama</button>
+<div id="streamingDrama" class="submenu">
+    <!-- LokTv -->
+    <a href="https://sfile.co/sqxwWnXUDG0" target="_blank">
+        <img src="https://i.ibb.co/DHxcypvj/20260223-174735.webp" alt="LokTv">
+        LokTv
+    </a>
+
+    <!-- LokLok -->
+    <a href="https://sfile.co/a3POWDp5XdM" target="_blank">
+        <img src="https://i.ibb.co/fYjxmDxc/20260223-174713.jpg" alt="LokLok">
+        LokLok
+    </a>
+</div>
+
+<!-- Steaming Music -->
+<button class="btn" onclick="toggleMenu('streamingMusic')">Steaming Music</button>
+<div id="streamingMusic" class="submenu">
+    <!-- Spotify -->
+    <a href="https://sfile.co/Sh36lOPqa2i" target="_blank">
+        <img src="https://i.ibb.co/Zp6WwVMC/20260223-174518.jpg" alt="Spotify">
+        Spotify
     </a>
 </div>
 
@@ -83,6 +161,18 @@
         <img src="https://i.ibb.co/qLSdDvqk/20260223-143713.jpg" alt="Alight Motion">
         Alight Motion
     </a>
+
+    <!-- Wink -->
+    <a href="https://sfile.co/QvYrywlxpNe" target="_blank">
+        <img src="https://i.ibb.co/Dg8D07nN/20260223-143409.jpg" alt="Wink">
+        Wink
+    </a>
+
+    <!-- Remini -->
+    <a href="https://sfile.co/VnDC2Zn9kF7" target="_blank">
+        <img src="https://i.ibb.co/YF2cZCdL/20260223-174549.jpg" alt="Remini">
+        Remini
+    </a>
 </div>
 
 <footer>
@@ -91,13 +181,14 @@
 
 <script>
 function toggleMenu(id) {
+    var current = document.getElementById(id);
+    current.classList.toggle('open'); // Menambahkan atau menghapus class 'open'
+
+    // Menutup submenu lain saat membuka submenu baru
     var menus = document.querySelectorAll(".submenu");
     menus.forEach(function(menu) {
-        if (menu.id !== id) { menu.style.maxHeight = null; }
+        if (menu.id !== id) { menu.classList.remove('open'); }
     });
-    var current = document.getElementById(id);
-    if (current.style.maxHeight) { current.style.maxHeight = null; } 
-    else { current.style.maxHeight = current.scrollHeight + "px"; }
 }
 </script>
 
